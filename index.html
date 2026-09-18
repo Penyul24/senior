@@ -15,369 +15,143 @@
 
     body {
       min-height: 100vh;
-
-      background:
-        radial-gradient(
-          circle at 15% 10%,
-          rgba(255,255,255,0.45),
-          transparent 32%
-        ),
-        radial-gradient(
-          circle at 85% 80%,
-          rgba(255,105,160,0.35),
-          transparent 35%
-        ),
-        linear-gradient(
-          145deg,
-          #ffc4dc,
-          #f58ab8 50%,
-          #e85b9c
-        );
-
-      color: white;
       font-family: Arial, Helvetica, sans-serif;
-      overflow-x: hidden;
+      background: #f7f3f5;
+      color: #222;
     }
 
     .container {
       width: 100%;
-      max-width: 500px;
+      max-width: 430px;
       min-height: 100vh;
       margin: auto;
-      padding: 55px 22px 45px;
+      padding: 55px 22px 30px;
 
       display: flex;
       flex-direction: column;
       align-items: center;
-
-      position: relative;
     }
 
-    /* BACKGROUND BLOBS */
-
-    .blob {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(70px);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .blob-one {
-      width: 180px;
-      height: 180px;
-      background: #ffffff;
-      top: 5%;
-      left: -80px;
-      opacity: 0.28;
-    }
-
-    .blob-two {
-      width: 220px;
-      height: 220px;
-      background: #ff4f91;
-      bottom: 5%;
-      right: -110px;
-      opacity: 0.25;
-    }
-
-    /* PROFILE */
-
-    .photo-wrapper {
-      position: relative;
-      width: 165px;
-      height: 165px;
-      margin-bottom: 25px;
-      z-index: 2;
-    }
-
-    .photo-wrapper::after {
-      content: "";
-      position: absolute;
-      inset: -7px;
-
-      border-radius: 38px;
-
-      background: linear-gradient(
-        135deg,
-        #ffffff,
-        #ff5f9d,
-        #ffffff,
-        #ff8fbd
-      );
-
-      z-index: 0;
-
-      animation: rotateBorder 5s linear infinite;
-    }
-
-    @keyframes rotateBorder {
-      0% {
-        transform: rotate(0deg);
-      }
-
-      100% {
-        transform: rotate(360deg);
-      }
-    }
+    /* PHOTO */
 
     .profile-photo {
-      position: relative;
-      z-index: 2;
-
-      width: 165px;
-      height: 165px;
-
+      width: 135px;
+      height: 135px;
       object-fit: cover;
+      border-radius: 50%;
 
-      border-radius: 34px;
-      border: 5px solid rgba(255,255,255,0.9);
+      border: 4px solid #fff;
 
-      box-shadow:
-        0 20px 45px rgba(130, 30, 75, 0.28);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+
+      margin-bottom: 20px;
     }
 
     /* NAME */
 
     .profile-name {
-      font-size: 43px;
-      font-weight: 800;
+      font-size: 32px;
+      font-weight: 700;
       letter-spacing: -1px;
-
-      margin-bottom: 8px;
-
+      margin-bottom: 7px;
       text-align: center;
-
-      background: linear-gradient(
-        90deg,
-        #ffffff,
-        #fff1f7,
-        #ffffff
-      );
-
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-
-      position: relative;
-      z-index: 2;
-
-      text-shadow:
-        0 4px 15px rgba(130, 30, 75, 0.15);
     }
 
     .subtitle {
-      color: rgba(255,255,255,0.85);
-      font-size: 14px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-
-      margin-bottom: 28px;
-
-      position: relative;
-      z-index: 2;
-    }
-
-    /* DIVIDER */
-
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-
-      width: 180px;
-      margin-bottom: 30px;
-
-      position: relative;
-      z-index: 2;
-    }
-
-    .divider span {
-      flex: 1;
-      height: 1px;
-
-      background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255,255,255,0.8)
-      );
-    }
-
-    .divider b {
-      color: #ffffff;
-      font-size: 18px;
-
-      text-shadow:
-        0 3px 10px rgba(150, 20, 80, 0.25);
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 38px;
     }
 
     /* CTA */
 
     .cta {
-      position: relative;
-      overflow: hidden;
-      z-index: 2;
-
       width: 100%;
-      max-width: 380px;
-      min-height: 76px;
-
-      margin-bottom: 16px;
+      min-height: 68px;
 
       display: flex;
       align-items: center;
 
-      padding: 10px 20px;
+      padding: 10px 15px;
+      margin-bottom: 13px;
 
-      border-radius: 22px;
+      background: #fff;
 
-      background:
-        linear-gradient(
-          135deg,
-          rgba(255,255,255,0.38),
-          rgba(255,255,255,0.20)
-        );
+      border: 1px solid #eee;
+      border-radius: 15px;
 
-      border: 1px solid rgba(255,255,255,0.55);
-
-      color: white;
+      color: #222;
       text-decoration: none;
 
-      box-shadow:
-        0 15px 35px rgba(130, 30, 75, 0.18),
-        inset 0 1px 0 rgba(255,255,255,0.5);
+      box-shadow: 0 7px 20px rgba(0,0,0,0.06);
 
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-
-      transition:
-        transform 0.25s ease,
-        border-color 0.25s ease,
-        background 0.25s ease;
-    }
-
-    .cta::before {
-      content: "";
-
-      position: absolute;
-      width: 120px;
-      height: 120px;
-
-      right: -55px;
-      top: -50px;
-
-      border-radius: 50%;
-
-      background: rgba(255,255,255,0.22);
-
-      filter: blur(10px);
+      transition: 0.2s ease;
     }
 
     .cta:hover {
-      transform: translateY(-5px);
-
-      border-color: rgba(255,255,255,0.85);
-
-      background:
-        linear-gradient(
-          135deg,
-          rgba(255,255,255,0.48),
-          rgba(255,255,255,0.25)
-        );
-
-      box-shadow:
-        0 20px 40px rgba(130, 30, 75, 0.25);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.10);
     }
 
     .cta:active {
-      transform: scale(0.97);
+      transform: scale(0.98);
     }
 
     /* ICON */
 
     .icon-box {
-      width: 52px;
-      height: 52px;
-
-      flex-shrink: 0;
+      width: 46px;
+      height: 46px;
 
       display: flex;
       align-items: center;
       justify-content: center;
 
-      border-radius: 16px;
+      border-radius: 12px;
 
-      background: rgba(255,255,255,0.25);
-
-      border: 1px solid rgba(255,255,255,0.35);
+      background: #f6eef2;
+      flex-shrink: 0;
     }
 
     .icon {
-      width: 29px;
-      height: 29px;
-
-      position: relative;
-      z-index: 2;
-
-      filter: brightness(0) invert(1);
+      width: 24px;
+      height: 24px;
     }
 
     /* TEXT */
 
     .cta-text {
-      position: relative;
-      z-index: 2;
-
-      display: flex;
-      flex-direction: column;
-
-      margin-left: 16px;
+      margin-left: 14px;
     }
 
     .cta-title {
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 700;
-
-      margin-bottom: 4px;
-
-      text-shadow:
-        0 2px 8px rgba(130, 30, 75, 0.2);
+      margin-bottom: 3px;
     }
 
     .cta-description {
       font-size: 12px;
-      color: rgba(255,255,255,0.82);
+      color: #999;
     }
+
+    /* ARROW */
 
     .arrow {
       margin-left: auto;
-
-      font-size: 22px;
-
-      color: rgba(255,255,255,0.8);
-
-      position: relative;
-      z-index: 2;
-
-      transition: transform 0.25s ease;
-    }
-
-    .cta:hover .arrow {
-      transform: translateX(5px);
-      color: #ffffff;
+      font-size: 25px;
+      color: #bbb;
     }
 
     /* FOOTER */
 
     .footer {
-      margin-top: 18px;
+      margin-top: 22px;
 
-      font-size: 11px;
-      color: rgba(255,255,255,0.75);
+      font-size: 10px;
+      color: #aaa;
 
       letter-spacing: 1px;
-
-      position: relative;
-      z-index: 2;
     }
 
     /* MOBILE */
@@ -385,46 +159,24 @@
     @media (max-width: 480px) {
 
       .container {
-        padding: 45px 18px 35px;
-      }
-
-      .photo-wrapper,
-      .profile-photo {
-        width: 145px;
-        height: 145px;
-      }
-
-      .photo-wrapper::after {
-        inset: -6px;
+        padding: 45px 18px 25px;
       }
 
       .profile-photo {
-        border-radius: 30px;
+        width: 125px;
+        height: 125px;
       }
 
       .profile-name {
-        font-size: 37px;
+        font-size: 29px;
       }
 
       .subtitle {
-        font-size: 12px;
-        margin-bottom: 24px;
+        margin-bottom: 32px;
       }
 
       .cta {
-        min-height: 70px;
-        border-radius: 20px;
-      }
-
-      .icon-box {
-        width: 48px;
-        height: 48px;
-        border-radius: 14px;
-      }
-
-      .icon {
-        width: 26px;
-        height: 26px;
+        min-height: 65px;
       }
     }
   </style>
@@ -432,42 +184,29 @@
 
 <body>
 
-  <div class="blob blob-one"></div>
-  <div class="blob blob-two"></div>
-
   <div class="container">
 
-    <!-- PROFILE PHOTO -->
+    <!-- PROFILE -->
 
-    <div class="photo-wrapper">
-      <img
-        class="profile-photo"
-        src="FB_IMG_1784880683467.jpg"
-        alt="Single Momy Profile"
-      >
-    </div>
+    <img
+      class="profile-photo"
+      src="FB_IMG_1784880683467.jpg"
+      alt="Single Momy Profile"
+    >
 
-    <!-- PROFILE NAME -->
-
-    <h1 class="profile-name">Single Momy🤍</h1>
+    <h1 class="profile-name">
+      Single Momy 🤍
+    </h1>
 
     <div class="subtitle">
       Nice to meet you
     </div>
 
-    <!-- DIVIDER -->
-
-    <div class="divider">
-      <span></span>
-      <b>♥</b>
-      <span></span>
-    </div>
-
-    <!-- WHATSAPP CTA -->
+    <!-- WHATSAPP -->
 
     <a
       class="cta"
-       href="https://track.chatvideocall.net/s/9a24608a59183?track=abs"
+      href="https://track.chatvideocall.net/s/9a24608a59183?track=abs"
       target="_blank"
       rel="noopener noreferrer"
     >
@@ -482,14 +221,16 @@
 
       <div class="cta-text">
         <div class="cta-title">WhatsApp</div>
-        <div class="cta-description">Let's have a little chat</div>
+        <div class="cta-description">
+          Let's have a little chat
+        </div>
       </div>
 
-      <div class="arrow">›</div>
+      <div class="arrow">→</div>
 
     </a>
 
-    <!-- VIDEO CTA -->
+    <!-- VIDEO -->
 
     <a
       class="cta"
@@ -508,15 +249,17 @@
 
       <div class="cta-text">
         <div class="cta-title">Video</div>
-        <div class="cta-description">Watch something special</div>
+        <div class="cta-description">
+          Watch something special
+        </div>
       </div>
 
-      <div class="arrow">›</div>
+      <div class="arrow">→</div>
 
     </a>
 
     <div class="footer">
-      ✦ Made with love ✦
+      just a simple hello ♡
     </div>
 
   </div>

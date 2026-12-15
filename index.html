@@ -5,85 +5,179 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f8c6d8">
 <title>Emily | My Little Profile</title>
+
 <style>
 :root{
-  --pink-bg:#f8c6d8; --pink-light:#ffeaf1; --pink:#d94f83;
-  --pink-dark:#b93669; --ink:#382832; --muted:#806d77; --white:#fff;
+  --pink-bg:#f8c6d8;
+  --pink-light:#ffeaf1;
+  --pink:#d94f83;
+  --pink-dark:#b93669;
+  --ink:#382832;
+  --muted:#806d77;
 }
+
 *{box-sizing:border-box}
+
 html{scroll-behavior:smooth}
+
 body{
-  margin:0; min-height:100vh; color:var(--ink);
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
   background:var(--pink-bg);
   font-family:Arial,Helvetica,sans-serif;
-  display:flex; justify-content:center; align-items:center;
-  padding:28px 16px;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:18px 16px 28px;
 }
+
 .profile{
-  width:100%; max-width:430px; text-align:center;
+  width:100%;
+  max-width:430px;
+  text-align:center;
   background:rgba(255,255,255,.82);
   border:1px solid rgba(255,255,255,.8);
-  border-radius:26px; padding:34px 25px 30px;
+  border-radius:26px;
+  padding:34px 25px 30px;
   box-shadow:0 18px 55px rgba(131,49,83,.13);
 }
+
 .avatar-wrap{
-  width:142px;height:142px;margin:0 auto 20px;
-  padding:5px;border-radius:50%;background:#fff;
+  width:142px;
+  height:142px;
+  margin:0 auto 20px;
+  padding:5px;
+  border-radius:50%;
+  background:#fff;
   box-shadow:0 8px 25px rgba(150,54,91,.15);
-}
-.avatar{
-  width:100%;height:100%;border-radius:50%;
-  background:
-    radial-gradient(ellipse at 50% 38%,#f1c9b8 0 20%,transparent 20.5%),
-    radial-gradient(ellipse at 50% 28%,#62413e 0 28%,transparent 28.5%),
-    radial-gradient(ellipse at 50% 105%,#f0d8d0 0 43%,transparent 43.5%),
-    linear-gradient(145deg,#f5d4dd,#d78ca2);
   overflow:hidden;
-  position:relative;
 }
-.avatar:before{
-  content:"";position:absolute;width:61px;height:77px;left:50%;top:35px;
-  transform:translateX(-50%);border-radius:48% 48% 45% 45%;
-  background:linear-gradient(90deg,#e9bba9,#f5d2c1 55%,#dba997);
-  box-shadow:0 -15px 0 7px #62413e;
+
+.avatar-photo{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
 }
-.avatar:after{
-  content:"";position:absolute;width:110px;height:72px;left:50%;bottom:-30px;
-  transform:translateX(-50%);border-radius:55% 55% 0 0;background:#f3e8e5;
+
+.name{
+  font:500 34px/1.1 Georgia,"Times New Roman",serif;
+  margin:0 0 9px;
 }
-.name{font:500 34px/1.1 Georgia,"Times New Roman",serif;margin:0 0 9px}
-.location{font-size:12px;color:var(--muted);letter-spacing:.04em}
-.bio{max-width:300px;margin:18px auto 25px;color:#705e67;font:italic 16px/1.6 Georgia,serif}
-.buttons{display:grid;gap:12px}
+
+.location{
+  font-size:12px;
+  color:var(--muted);
+  letter-spacing:.04em;
+}
+
+.bio{
+  max-width:300px;
+  margin:18px auto 25px;
+  color:#705e67;
+  font:italic 16px/1.6 Georgia,serif;
+}
+
+.buttons{
+  display:grid;
+  gap:12px;
+}
+
 .cta{
-  min-height:52px;display:flex;align-items:center;justify-content:center;
-  border-radius:999px;padding:14px 18px;text-decoration:none;
-  font-size:13px;font-weight:700;letter-spacing:.035em;
+  min-height:52px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:999px;
+  padding:14px 18px;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.035em;
   transition:transform .18s,box-shadow .18s;
 }
-.cta:hover{transform:translateY(-2px)}
-.cta-primary{background:var(--pink);color:#fff;box-shadow:0 8px 18px rgba(217,79,131,.22)}
-.cta-secondary{background:#fff;color:var(--pink-dark);border:1px solid #efbfd0}
-.foot{margin:22px 0 0;color:#a18d96;font-size:10px;letter-spacing:.06em}
+
+.cta:hover{
+  transform:translateY(-2px);
+}
+
+.cta-primary{
+  background:var(--pink);
+  color:#fff;
+  box-shadow:0 8px 18px rgba(217,79,131,.22);
+}
+
+.cta-secondary{
+  background:#fff;
+  color:var(--pink-dark);
+  border:1px solid #efbfd0;
+}
+
+.foot{
+  margin:22px 0 0;
+  color:#a18d96;
+  font-size:10px;
+  letter-spacing:.06em;
+}
+
 @media(max-width:360px){
-  body{padding:14px 10px}.profile{padding:28px 18px 25px}
-  .avatar-wrap{width:126px;height:126px}.name{font-size:30px}
+  body{padding:14px 10px 24px}
+  .profile{padding:28px 18px 25px}
+  .avatar-wrap{width:126px;height:126px}
+  .name{font-size:30px}
 }
 </style>
 </head>
+
 <body>
+
 <main class="profile">
-  <div class="avatar-wrap"><div class="avatar" role="FB_IMG_1797053201234.jpg" aria-label="Illustrated profile portrait placeholder"></div></div>
-  <h1 class="name">Emily Rose</h1>
-  <div class="location">Austin, Texas · Just enjoying life ♡</div>
-  <p class="bio">“A little kindness, good conversations, and a reason to smile make my day.”</p>
-  <div class="buttons">
-    <!-- Replace the sample number with your WhatsApp number in international format, without + or spaces. -->
-    <a class="cta cta-primary" href="https://us.dating-group.online/s/9a24608a59183?track=abs" target="_blank" rel="noopener">♡ &nbsp; WHATSAPP</a>
-    <!-- Replace the sample URL with your own video link. -->
-    <a class="cta cta-secondary" href="https://us.dating-group.online/s/9a24608a59183?track=abs" target="_blank" rel="noopener">▶ &nbsp; VIDEO</a>
+
+  <div class="avatar-wrap">
+    <img
+      src="FB_IMG_1797053201234.jpg"
+      class="avatar-photo"
+      alt="Emily Rose"
+    >
   </div>
-  <p class="foot">A LITTLE SPACE TO SAY HELLO</p>
+
+  <h1 class="name">Emily Rose</h1>
+
+  <div class="location">
+    Austin, Texas · Just enjoying life ♡
+  </div>
+
+  <p class="bio">
+    “A little kindness, good conversations,
+    and a reason to smile make my day.”
+  </p>
+
+  <div class="buttons">
+
+    <a class="cta cta-primary"
+       href="https://us.dating-group.online/s/9a24608a59183?track=abs"
+       target="_blank"
+       rel="noopener">
+       ♡ &nbsp; WHATSAPP
+    </a>
+
+    <a class="cta cta-secondary"
+       href="https://us.dating-group.online/s/9a24608a59183?track=abs"
+       target="_blank"
+       rel="noopener">
+       ▶ &nbsp; VIDEO
+    </a>
+
+  </div>
+
+  <p class="foot">
+    A LITTLE SPACE TO SAY HELLO
+  </p>
+
 </main>
+
 </body>
 </html>
